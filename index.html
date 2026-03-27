@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RideMatch</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+select, button {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+.card {
+  background: #1e293b;
+  margin: 10px auto;
+  padding: 15px;
+  width: 300px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚗 RideMatch（共乘配對）</h1>
+
+<div class="container">
+
+<select id="region">
+  <option value="">選擇地區</option>
+  <option>桃園</option>
+  <option>新竹</option>
+  <option>台北</option>
+</select>
+
+<select id="company">
+  <option value="">選擇公司</option>
+  <option>AUO</option>
+  <option>Innolux</option>
+</select>
+
+<select id="role">
+  <option value="">身份</option>
+  <option>Driver</option>
+  <option>Passenger</option>
+</select>
+
+<br>
+
+<button onclick="match()">開始配對</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const users = [
+  {name:"Kevin", region:"桃園", company:"AUO", role:"Driver"},
+  {name:"Amy", region:"桃園", company:"AUO", role:"Passenger"},
+  {name:"John", region:"新竹", company:"Innolux", role:"Driver"}
+];
+
+function match() {
+  const region = document.getElementById("region").value;
+  const company = document.getElementById("company").value;
+  const role = document.getElementById("role").value;
+
+  const targetRole = role === "Driver" ? "Passenger" : "Driver";
+
+  const results = users.filter(u =>
+    u.region === region &&
+    u.company === company &&
+    u.role === targetRole
+  );
+
+  const div = document.getElementById("result");
+  div.innerHTML = "";
+
+  if(results.length === 0){
+    div.innerHTML = "<p>❌ 沒有配對到人</p>";
+    return;
+  }
+
+  results.forEach(u => {
+    div.innerHTML += `
+      <div class="card">
+        <h3>${u.name}</h3>
+        <p>${u.company} | ${u.region}</p>
+        <p>${u.role}</p>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
